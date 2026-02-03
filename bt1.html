@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let books = [];
+      let number = +prompt("Bạn muốn trả bao nhiêu cuốn sách ?");
+      console.log("Tổng số sách đã được trả:", number);
+
+      for (let i = 1; i <= number; i++) {
+        let bookName = prompt(`Nhập tên cuốn sách thứ ${i}`);
+        books.push(bookName);
+      }
+
+      console.log("Danh sách sách đã trả:");
+      for (let i = 0; i < books.length; i++) {
+        console.log(`${i + 1}. ${books[i]}`);
+      }
+    </script>
+  </body>
+</html>

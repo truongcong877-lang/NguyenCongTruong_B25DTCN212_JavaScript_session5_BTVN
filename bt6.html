@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let readerCardIds = [];
+      let readerNames = [];
+      let borrowedBookCodes = [];
+      let overdueDays = [];
+      let n;
+      do {
+        n = +prompt("Hôm nay có bao nhiêu bạn đọc bị ghi nhận quá hạn?");
+      } while (n <= 0 || isNaN(n));
+      for (let i = 0; i < n; i++) {
+        let cardId;
+        do {
+          cardId = prompt("Nhập mã thẻ bạn đọc:");
+        } while (cardId === "" || cardId === null);
+
+        while (readerCardIds.indexOf(cardId) !== -1) {
+          alert("Mã thẻ đã tồn tại!");
+          cardId = prompt("Nhập mã thẻ khác:");
+        }
+        readerCardIds.push(cardId);
+        let name;
+        do {
+          name = prompt("Nhập tên bạn đọc:");
+        } while (name === "" || name === null);
+        readerNames.push(name);
+        let books;
+        do {
+          books = prompt(
+            "Nhập các mã sách đang mượn (cách nhau bằng dấu phẩy):",
+          );
+        } while (books === "" || books === null);
+        borrowedBookCodes.push(books);
+        let days;
+        do {
+          days = +prompt("Nhập số ngày quá hạn (>= 0):");
+        } while (days < 0 || isNaN(days));
+        overdueDays.push(days);
+      }
+      let dem10 = 0;
+      let dem7 = 0;
+      let maxNgay = overdueDays[0];
+      let viTriMax = 0;
+
+      for (let i = 0; i < overdueDays.length; i++) {
+        if (overdueDays[i] >= 10) dem10++;
+        if (overdueDays[i] >= 7) dem7++;
+
+        if (overdueDays[i] > maxNgay) {
+          maxNgay = overdueDays[i];
+          viTriMax = i;
+        }
+      }
+      let muonJS_PYT = [];
+      for (let i = 0; i < borrowedBookCodes.length; i++) {
+        let maSach = borrowedBookCodes[i].toUpperCase();
+        if (maSach.includes("JS") && maSach.includes("PYT")) {
+          muonJS_PYT.push(readerCardIds[i]);
+        }
+      }
+      let canhBao = "";
+      if (dem7 === 0) {
+        canhBao = "Tình hình trả sách hôm nay khá tốt!";
+      } else if (dem7 <= 4) {
+        canhBao = "Cần gửi nhắc nhở cho một số bạn đọc!";
+      } else {
+        canhBao = "Tình trạng quá hạn nghiêm trọng! Cần liên hệ ngay!";
+      }
+
+      console.log(`Danh sách bạn đọc quá hạn (${n} người):`);
+      for (let i = 0; i < n; i++) {
+        console.log(
+          `${i + 1}. Mã thẻ: ${readerCardIds[i]} | Tên: ${readerNames[i]} | Sách: ${borrowedBookCodes[i]} | Quá hạn: ${overdueDays[i]} ngày`,
+        );
+      }
+      console.log(`\nTổng số bạn đọc quá hạn ≥ 10 ngày: ${dem10} người`);
+
+      console.log(
+        `Các bạn đọc đang mượn cả sách JS và PYT: ${muonJS_PYT.join(", ")}`,
+      );
+
+      console.log(
+        `Bạn đọc có số ngày quá hạn cao nhất: ${readerNames[viTriMax]} (${maxNgay} ngày)`,
+      );
+
+      console.log(canhBao);
+    </script>
+  </body>
+</html>

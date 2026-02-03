@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let booksID = [];
+      let booksName = [];
+      let inventoryQuantity = [];
+      let books = +prompt(
+        "Có bao nhiêu loại sách cần kiểm tra bổ sung hôm nay? ",
+      );
+      for (i = 1; i <= books; i++) {
+        let id = prompt(`Mời nhập ID sách thứ ${i}`);
+        while (id.trim() === "") {
+          id = prompt("Không được để trống, mời nhập id sách");
+        }
+        let name = prompt(`Mời nhập tên sách thứ ${i}`);
+        while (name.trim() === "") {
+          name = prompt("Không được để trống, mời nhập tên sách");
+        }
+        let quantity = +prompt(`Nhập số lương tồn kho của sách thứ ${i}`);
+        while (isNaN(quantity) || quantity < 0) {
+          quantity = +prompt("Không được để trống, mời nhập số sách tồn kho");
+        }
+        booksID.push(id);
+        booksName.push(name);
+        inventoryQuantity.push(quantity);
+      }
+      let lowStockCount = 0;
+      for (i = 0; i < inventoryQuantity.length; i++) {
+        if (inventoryQuantity[i] <= 5) {
+          lowStockCount++;
+        }
+      }
+
+      console.log(
+        `Danh sách sách cần xem xét bổ sung (${booksID.length} loại):`,
+      );
+
+      for (let i = 0; i < booksID.length; i++) {
+        console.log(
+          `${i + 1}. Mã: ${booksID[i]} - Tên: ${booksName[i]} - Còn: ${inventoryQuantity[i]} bản`,
+        );
+      }
+
+      console.log(
+        `Số lượng sách tồn kho <= 5 (cần bổ sung): ${lowStockCount} loại `,
+      );
+
+      console.log("Các mã sách đã hết hàng (0 bản): ");
+      for (i = 0; i < inventoryQuantity.length; i++) {
+        if (inventoryQuantity[i] === 0) {
+          console.log(" - ", booksID[i]);
+        }
+      }
+    </script>
+  </body>
+</html>

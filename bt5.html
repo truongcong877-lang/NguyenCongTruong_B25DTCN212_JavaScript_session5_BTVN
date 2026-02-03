@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let booksId = [];
+      let booksName = [];
+      let booksCategory = [];
+      let inventoryQuantity = [];
+      let bookNumber = +prompt("Có bao nhiêu sách cần nhập thông tin hôm nay");
+      for (let i = 0; i < bookNumber; i++) {
+        let id;
+        do {
+          id = prompt("Nhập mã sách (không được để trống):");
+        } while (id === "" || id === null);
+        while (booksId.indexOf(id) !== -1) {
+          alert("Mã sách đã tồn tại, vui lòng nhập lại!");
+          id = prompt("Nhập mã sách khác:");
+        }
+        booksId.push(id);
+        let name;
+        do {
+          name = prompt("Nhập tên sách (không được để trống):");
+        } while (name === "" || name === null);
+
+        booksName.push(name);
+        let category;
+        do {
+          category = prompt("Nhập thể loại sách :");
+        } while (category === "" || category === null);
+
+        booksCategory.push(category);
+        let quantity;
+        do {
+          quantity = +prompt("Nhập số lượng tồn kho (≥ 0):");
+        } while (quantity < 0 || isNaN(quantity));
+        inventoryQuantity.push(quantity);
+
+        let count = 0;
+        for (let i = 0; i < booksCategory.length; i++) {
+          if (booksCategory[i].toLowerCase().includes("lập trình")) {
+            count++;
+          }
+        }
+        console.log("Tổng số sách thuộc thể loại lập trình là ", count);
+
+        for (let i = 0; i < booksCategory.length; i++) {
+          let print = booksCategory[i].toLowerCase();
+          if (print.includes("javascript") || print.includes("web")) {
+            onsole.log(booksId[i]);
+          }
+        }
+        // 5. Tìm số lượng tồn kho thấp nhất
+        let minQuantity = inventoryQuantity[0];
+        for (let i = 1; i < inventoryQuantity.length; i++) {
+          if (inventoryQuantity[i] < minQuantity) {
+            minQuantity = inventoryQuantity[i];
+          }
+        }
+
+        // 6. In sách có tồn kho thấp nhất
+        console.log("Loại sách có số lượng tồn kho thấp nhất:");
+        for (let i = 0; i < inventoryQuantity.length; i++) {
+          if (inventoryQuantity[i] === minQuantity) {
+            console.log(
+              `Mã sách: ${booksId[i]}, Tên sách: ${booksName[i]}, Tồn kho: ${inventoryQuantity[i]}`,
+            );
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
